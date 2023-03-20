@@ -26,7 +26,7 @@
           const navEntries = performance.getEntriesByType("navigation");
           for (var i = 0; i < navEntries.length; i++) {
             var p = navEntries[i];
-            console.log(p);
+            console.log(p.notRestoredReasons);
           }
         }
       });
