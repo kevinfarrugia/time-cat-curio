@@ -3,19 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="origin-trial" content="Agv+KGlOjilxRwuYVCoZn5uNEzF2FNF4PhR/ZpviW0fl6EceAaW8cDTjbUWfIr07PqW+zeWlLDcMlFT1h4wwWgEAAAB+eyJvcmlnaW4iOiJodHRwczovL3NlbGVjdGl2ZS1ndXR0dXJhbC1za2F0ZS5nbGl0Y2gubWU6NDQzIiwiZmVhdHVyZSI6IkJhY2tGb3J3YXJkQ2FjaGVOb3RSZXN0b3JlZFJlYXNvbnMiLCJleHBpcnkiOjE2OTE1MzkxOTl9">
+    <meta
+      http-equiv="origin-trial"
+      content="Agv+KGlOjilxRwuYVCoZn5uNEzF2FNF4PhR/ZpviW0fl6EceAaW8cDTjbUWfIr07PqW+zeWlLDcMlFT1h4wwWgEAAAB+eyJvcmlnaW4iOiJodHRwczovL3NlbGVjdGl2ZS1ndXR0dXJhbC1za2F0ZS5nbGl0Y2gubWU6NDQzIiwiZmVhdHVyZSI6IkJhY2tGb3J3YXJkQ2FjaGVOb3RSZXN0b3JlZFJlYXNvbnMiLCJleHBpcnkiOjE2OTE1MzkxOTl9"
+    />
     <link rel="icon" href="https://glitch.com/favicon.ico" />
 
     <title>Hello World!</title>
 
     <script src="/akam.js"></script>
   </head>
-  <body>    
+  <body>
     <div class="wrapper">
       <div class="content" role="main">
         <!-- This is the start of content for our page -->
         <h1 class="title">Hello World!</h1>
       </div>
     </div>
+    <script>
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) {
+          const navEntries = performance.getEntriesByType("navigation");
+          for (var i = 0; i < navEntries.length; i++) {
+            var p = navEntries[i];
+            console.log(p);
+          }
+        }
+      });
+    </script>
   </body>
 </html>
