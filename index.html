@@ -3,33 +3,60 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      http-equiv="origin-trial"
-      content="Agv+KGlOjilxRwuYVCoZn5uNEzF2FNF4PhR/ZpviW0fl6EceAaW8cDTjbUWfIr07PqW+zeWlLDcMlFT1h4wwWgEAAAB+eyJvcmlnaW4iOiJodHRwczovL3NlbGVjdGl2ZS1ndXR0dXJhbC1za2F0ZS5nbGl0Y2gubWU6NDQzIiwiZmVhdHVyZSI6IkJhY2tGb3J3YXJkQ2FjaGVOb3RSZXN0b3JlZFJlYXNvbnMiLCJleHBpcnkiOjE2OTE1MzkxOTl9"
-    />
     <link rel="icon" href="https://glitch.com/favicon.ico" />
-
     <title>Hello World!</title>
-
-    <script src="/akam.js"></script>
+    <link rel="preload" href="/app.js" as="script" crossorigin />
+    <script src="/main.js"></script>
   </head>
   <body>
     <div class="wrapper">
       <div class="content" role="main">
         <!-- This is the start of content for our page -->
         <h1 class="title">Hello World!</h1>
+        <div>
+          <p>
+            This demo uses dynamic
+            <code>import()</code>
+            to load a polyfill if it is not supported on your browser.
+          </p>
+          <p>
+            To ensure that the polyfills are initialized before your application
+            script is executed, the application's scripts need to be imported
+            after the polyfills. This is done as follows:
+          </p>
+          <pre><code>async function initApp() {
+  if (window && typeof ImaginaryObserver === &quot;undefined&quot;) {
+    await import(&quot;/imaginary-observer.js&quot;);
+  }
+
+  import(&quot;/app.js&quot;);
+}
+
+initApp();</code></pre>
+          <p>
+            This means that
+            <code>/app.js</code>
+            is a late-discovered resource since it is defined inside a script
+            and it is not caught by the preload scanner. To mitigate this issue,
+            we add a
+            <code
+              >&lt;link rel=&quot;preload&quot; href=&quot;/app.js&quot;
+              &gt;</code
+            >
+            to allow the browser to start downloading your application code
+            immediately.
+          </p>
+          <p>
+            Note that the
+            <code>ImaginaryObserver</code>
+            is not a real browser feature and is just used to demonstrate the
+            technique.
+          </p>
+          <div style="font-size: 2rem; font-family: sans-serif; font-weight: bold">
+            <span id="seconds">00</span>:<span id="tens">00</span>
+          </div>
+        </div>
       </div>
     </div>
-    <script>
-      window.addEventListener("pageshow", (event) => {
-        if (!event.persisted) {
-          const navEntries = performance.getEntriesByType("navigation");
-          for (var i = 0; i < navEntries.length; i++) {
-            var p = navEntries[i];
-            console.log(p.notRestoredReasons);
-          }
-        }
-      });
-    </script>
   </body>
 </html>
