@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="https://glitch.com/favicon.ico" />
     <title>Hello World!</title>
-
-    <script src="/app.js"></script>
+    <link rel="preload" href="/app.js" as="script" />
   </head>
   <body>
     <div class="wrapper">
@@ -20,5 +19,14 @@
         </div>
       </div>
     </div>
+    <script>
+      const scriptA = document.createElement("script");
+      scriptA.src = "/imaginary-observer.js";
+      document.head.appendChild(scriptA);
+
+      const scriptB = document.createElement("script");
+      scriptB.src = "/app.js";
+      document.head.appendChild(scriptB);
+    </script>
   </body>
 </html>

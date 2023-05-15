@@ -6,57 +6,26 @@
     <link rel="icon" href="https://glitch.com/favicon.ico" />
     <title>Hello World!</title>
     <link rel="preload" href="/app.js" as="script" crossorigin />
-    <script src="/main.js"></script>
   </head>
   <body>
     <div class="wrapper">
       <div class="content" role="main">
         <!-- This is the start of content for our page -->
         <h1 class="title">Hello World!</h1>
-        <div>
-          <p>
-            This demo uses dynamic
-            <code>import()</code>
-            to load a polyfill if it is not supported on your browser.
-          </p>
-          <p>
-            To ensure that the polyfills are initialized before your application
-            script is executed, the application's scripts need to be imported
-            after the polyfills. This is done as follows:
-          </p>
-          <pre><code>async function initApp() {
-  if (window && typeof ImaginaryObserver === &quot;undefined&quot;) {
-    await import(&quot;/imaginary-observer.js&quot;);
-  }
-
-  import(&quot;/app.js&quot;);
-}
-
-initApp();</code></pre>
-          <p>
-            This means that
-            <code>/app.js</code>
-            is a late-discovered resource since it is defined inside a script
-            and it is not caught by the preload scanner. To mitigate this issue,
-            we add a
-            <code
-              >&lt;link rel=&quot;preload&quot; href=&quot;/app.js&quot;
-              &gt;</code
-            >
-            to allow the browser to start downloading your application code
-            immediately.
-          </p>
-          <p>
-            Note that the
-            <code>ImaginaryObserver</code>
-            is not a real browser feature and is just used to demonstrate the
-            technique.
-          </p>
-          <div style="font-size: 2rem; font-family: sans-serif; font-weight: bold">
-            <span id="seconds">00</span>:<span id="tens">00</span>
-          </div>
+        <div
+          style="font-size: 2rem; font-family: sans-serif; font-weight: bold"
+        >
+          <span id="seconds">00</span>:<span id="tens">00</span>
         </div>
       </div>
     </div>
+    <script>
+      async function initApp() {
+        await import("/imaginary-observer.js");
+        await import("/app.js");
+      }
+
+      initApp();
+    </script>
   </body>
 </html>
