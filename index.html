@@ -5,18 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="https://glitch.com/favicon.ico" />
     <title>Hello World!</title>
-    <link rel="preload" href="/app.js" as="script" crossorigin />
   </head>
   <body>
     <div class="wrapper">
       <div class="content" role="main">
         <!-- This is the start of content for our page -->
-        <h1 class="title">Hello World!</h1>
-        <div
-          style="font-size: 2rem; font-family: sans-serif; font-weight: bold"
-        >
-          <span id="seconds">00</span>:<span id="tens">00</span>
-        </div>
+        <h1 id="title"></h1>
       </div>
     </div>
     <script>
@@ -453,7 +447,6 @@ dOA1sQczAY1Z9byNvKqrrg== */
     <script>
       async function initApp() {
         await import("/imaginary-observer.js");
-        
         import("/app.js");
       }
 

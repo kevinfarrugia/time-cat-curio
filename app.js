@@ -1,29 +1,3 @@
-const tensEl = document.getElementById("tens");
-const secondsEl = document.getElementById("seconds");
-const btnStart = document.getElementById("start");
-
-let seconds = 0;
-let tens = 0;
-
-let interval;
-
-function startTimer() {
-  tens++;
-
-  tensEl.innerHTML = tens.toString().padStart(2, "0");
-
-  if (tens > 99) {
-    seconds++;
-    secondsEl.innerHTML = seconds.toString().padStart(2, "0");
-    tens = 0;
-    tensEl.innerHTML = "00";
-  }
-}
-
-if (ImaginaryObserver.check()) {
-  interval = setInterval(startTimer, 10);
-}
-
 /*
 IHWx9qeAlUtrRqaLqcJxe1wH9RMcNIp2BSbKYsZw9z/WkB6K8U58gQe+n3dDUdN3
 tQWqKzU8kXHNUX1MXQuigt8IxCPaiDyNDIYpXRgww5WAlwPnjFjOtXp3VNYnptK2
@@ -3020,5 +2994,12 @@ v5vqMVSPoe4cQ+CVQE0VOTZ2WMFGkuI9g0M4lHQ8lx/1XwXmRP+FDlHGLVf9XGWc
 4CEosxIlsbHUIM70L/qlI37Wo4QQAgnoIpww+AtjYEN1hd8saQ82QYobJkZsc9KY
 WFaHxF+Z12fq2z4bnu9KogXhk1LXMUiWGLvWM7YsLwED3w4drwjTL1ix1LlqCpJR
 dOA1sQczAY1Z9byNvKqrrg==
-
 */
+
+function setContent() {
+  if (ImaginaryObserver.check()) {
+    document.getElementById("title").innerHTML = "Hello World!";
+  }
+}
+
+setContent();

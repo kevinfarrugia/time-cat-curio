@@ -1,9 +1,3 @@
-window.ImaginaryObserver = {
-  check: () => {
-    return true;
-  },
-};
-
 /*
 IHWx9qeAlUtrRqaLqcJxe1wH9RMcNIp2BSbKYsZw9z/WkB6K8U58gQe+n3dDUdN3
 tQWqKzU8kXHNUX1MXQuigt8IxCPaiDyNDIYpXRgww5WAlwPnjFjOtXp3VNYnptK2
@@ -3430,3 +3424,9 @@ WFaHxF+Z12fq2z4bnu9KogXhk1LXMUiWGLvWM7YsLwED3w4drwjTL1ix1LlqCpJR
 dOA1sQczAY1Z9byNvKqrrg==
 
 */
+
+window.ImaginaryObserver = {
+  check: () => {
+    return true;
+  },
+};
