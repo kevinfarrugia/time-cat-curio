@@ -93,14 +93,8 @@
       // block main thread for 2 seconds
       sleep(2000);
     </script>
-    <script>
-      async function initApp() {
-        import("/demo-a.js");
-        import("/demo-b.js");
-        import("/demo-c.js");
-      }
-
-      initApp();
-    </script>
+    <script src="/demo-a.js"></script>
+    <script src="/demo-b.js"></script>
+    <script src="/demo-c.js"></script>
   </body>
 </html>
