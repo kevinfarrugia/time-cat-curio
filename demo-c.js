@@ -2996,8 +2996,4 @@ WFaHxF+Z12fq2z4bnu9KogXhk1LXMUiWGLvWM7YsLwED3w4drwjTL1ix1LlqCpJR
 dOA1sQczAY1Z9byNvKqrrg==
 */
 
-function setContent() {
-  document.getElementById("title").innerHTML = "Hello World!";
-}
-
-setContent();
+console.log("Demo C");
