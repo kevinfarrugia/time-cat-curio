@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello World!</title>
+    <link rel="preload" href="/demo-a.js" as="script" fetchpriority="high" />
+    <link rel="preload" href="/demo-b.js" as="script" fetchpriority="high" />
+    <link rel="preload" href="/demo-c.js" as="script" fetchpriority="high" />
+    <link
+      as="font"
+      crossorigin="anonymous"
+      href="https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782811"
+      rel="preload"
+    />
+    <link
+      as="font"
+      crossorigin="anonymous"
+      href="https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782812"
+      rel="preload"
+    />
+    <style>
+      @font-face {
+        font-family: "OpenSans";
+        src: url("https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782811");
+      }
+
+      @font-face {
+        font-family: "OpenSans";
+        src: url("https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782812");
+        font-weight: bold;
+      }
+
+      body {
+        font-family: "OpenSans", sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="https://glitch.com/favicon.ico" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="content" role="main">
+        <!-- This is the start of content for our page -->
+        <h1 id="title" style="font-size: 2rem"></h1>
+        <img
+          id="image"
+          src="https://cdn.glitch.global/0045c9ce-0b63-43fd-9c2f-df3405260493/image-1x.jpg?v=1678377413642"
+          alt="Photograph of three yaks in the snow."
+          style="width: 200px"
+        />
+        <p style="font-size: 0.75rem">
+          Photo by
+          <a
+            href="https://unsplash.com/@fridalannerstrom?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+            >Frida Lannerström</a
+          >
+          on
+          <a
+            href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+            >Unsplash</a
+          >
+        </p>
+      </div>
+    </div>
+    <script src="/demo-a.js"></script>
+    <script src="/demo-b.js"></script>
+    <script src="/demo-c.js"></script>
+  </body>
+</html>
