@@ -4,21 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hello World!</title>
-    <link rel="preload" href="/demo-a.js" as="script" fetchpriority="high" />
-    <link rel="preload" href="/demo-b.js" as="script" fetchpriority="high" />
-    <link rel="preload" href="/demo-c.js" as="script" fetchpriority="high" />
-    <link
-      as="font"
-      crossorigin="anonymous"
-      href="https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782811"
-      rel="preload"
-    />
-    <link
-      as="font"
-      crossorigin="anonymous"
-      href="https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782812"
-      rel="preload"
-    />
+    <script src="/demo-a.js" defer></script>
+    <script src="/demo-b.js" defer></script>
+    <script src="/demo-c.js" defer></script>
     <style>
       @font-face {
         font-family: "OpenSans";
@@ -36,6 +24,18 @@
       }
     </style>
     <link rel="stylesheet" href="/style.css" />
+    <link
+      as="font"
+      crossorigin="anonymous"
+      href="https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782811"
+      rel="preload"
+    />
+    <link
+      as="font"
+      crossorigin="anonymous"
+      href="https://cdn.glitch.global/d3a33eca-fada-4ba2-8465-86dd12beeb72/OpenSans-Regular.woff2?v=1684355782812"
+      rel="preload"
+    />
     <link rel="icon" href="https://glitch.com/favicon.ico" />
   </head>
   <body>
@@ -64,10 +64,16 @@
       </div>
     </div>
     <script>
+      // block main thread for N milliseconds
+      function sleep(n) {
+        var start = new Date().getTime();
+        while (new Date().getTime() < start + n) {
           // do nothing
+        }
+      }
+
+      // block main thread for 2 seconds
+      sleep(2000);
     </script>
-    <script src="/demo-a.js"></script>
-    <script src="/demo-b.js"></script>
-    <script src="/demo-c.js"></script>
   </body>
 </html>
